@@ -1,0 +1,57 @@
+android_app {
+    name: "AudioDeviceViewer",
+
+    privileged: true,
+    platform_apis: true,
+    certificate: "platform",
+
+    srcs: ["java/**/*.kt"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+        
+    min_sdk_version: "35",
+    target_sdk_version: "35",
+
+
+    
+
+    static_libs: [
+        // Vendor dependencies
+        "vendor.aptiv.hardware.audiomanager-V1-java",
+        "vendor.aptiv.audiomanagerservicelib",
+
+        // AndroidX and Compose
+        "androidx.core_core",
+        "androidx.appcompat_appcompat",
+        "androidx.activity_activity",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "androidx.lifecycle_lifecycle-viewmodel-ktx",
+        "androidx.recyclerview_recyclerview",
+        "androidx.legacy_legacy-support-v4",
+
+        // Jetpack Compose
+        "androidx.compose.ui_ui",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.material_material",
+        "androidx.compose.material3_material3",
+        "androidx.compose.material_material-icons-extended",
+        "car-qc-lib",
+       
+
+    
+    ],
+
+    libs: ["android.car"],
+
+    dex_preopt: {
+        enabled: false,
+    },
+
+    required: ["privapp-permissions-com.example.audiodeviceviewer.xml"],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-com.example.audiodeviceviewer.xml",
+    src: "etc/permissions/privapp-permissions-com.example.audiodeviceviewer.xml",
+    relative_install_path: "permissions",
+}
